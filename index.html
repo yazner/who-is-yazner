@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yazner — Рать 757</title>
+<style>
+  :root{
+    --bg:#050505;
+    --bg2:#0c0c0c;
+    --red:#c40000;
+    --red2:#ff1e1e;
+    --gold:#d4af37;
+    --txt:#dcd6c8;
+    --muted:#777;
+    --card:#101010;
+    --line:#1e1e1e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:'Georgia','Times New Roman',serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  /* фоновая сетка и свечение */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(196,0,0,.18), transparent 60%),
+      radial-gradient(700px 400px at 100% 100%, rgba(212,175,55,.07), transparent 60%),
+      linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
+    background-size:auto, auto, 40px 40px, 40px 40px;
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;}
+
+  /* ХЕДЕР */
+  header{
+    text-align:center;
+    padding:80px 20px 60px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  header .sigil{
+    width:70px;height:70px;margin:0 auto 20px;
+    border:2px solid var(--red);
+    transform:rotate(45deg);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 30px rgba(196,0,0,.5), inset 0 0 20px rgba(196,0,0,.2);
+    animation:pulse 3s ease-in-out infinite;
+  }
+  header .sigil span{
+    transform:rotate(-45deg);
+    color:var(--gold);
+    font-weight:bold;
+    font-size:1.4em;
+    letter-spacing:1px;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 25px rgba(196,0,0,.4), inset 0 0 15px rgba(196,0,0,.15);}
+    50%{box-shadow:0 0 55px rgba(196,0,0,.8), inset 0 0 25px rgba(196,0,0,.35);}
+  }
+  header h1{
+    font-size:clamp(2em,7vw,3.6em);
+    color:var(--gold);
+    letter-spacing:.12em;
+    text-shadow:0 0 40px rgba(196,0,0,.7);
+    font-weight:normal;
+  }
+  header .sub{
+    margin-top:14px;
+    color:var(--red2);
+    font-style:italic;
+    letter-spacing:.08em;
+    font-size:1.05em;
+  }
+  header .motto{
+    margin-top:26px;
+    color:var(--muted);
+    font-size:.95em;
+    max-width:600px;
+    margin-left:auto;margin-right:auto;
+  }
+
+  /* НАВИГАЦИЯ */
+  nav{
+    position:sticky;top:0;
+    background:rgba(5,5,5,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:14px 10px;
+    text-align:center;
+    z-index:50;
+  }
+  nav a{
+    color:var(--muted);
+    text-decoration:none;
+    margin:0 18px;
+    font-size:.95em;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    transition:all .3s;
+    position:relative;
+  }
+  nav a::after{
+    content:"";
+    position:absolute;left:0;bottom:-6px;
+    width:0;height:1px;background:var(--red2);
+    transition:width .3s;
+  }
+  nav a:hover{color:var(--gold);}
+  nav a:hover::after{width:100%;}
+
+  .container{max-width:1000px;margin:0 auto;padding:60px 20px;}
+
+  /* СЕКЦИИ */
+  section{margin-bottom:90px;}
+  section h2{
+    color:var(--gold);
+    font-size:clamp(1.4em,4vw,2em);
+    font-weight:normal;
+    letter-spacing:.04em;
+    margin-bottom:30px;
+    display:flex;align-items:center;gap:16px;
+  }
+  section h2::before{
+    content:"";
+    width:5px;height:1.3em;
+    background:linear-gradient(180deg,var(--red2),var(--red));
+    box-shadow:0 0 12px var(--red);
+  }
+
+  /* О КАПИТАНЕ */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  .about-text p{margin-bottom:16px;}
+  .about-text strong{color:var(--gold);}
+  .youtube-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    margin-top:20px;
+    background:linear-gradient(135deg,#c40000,#8b0000);
+    color:#fff;
+    padding:14px 30px;
+    text-decoration:none;
+    border-radius:4px;
+    font-family:sans-serif;
+    font-size:.95em;
+    letter-spacing:.05em;
+    transition:all .3s;
+    box-shadow:0 0 20px rgba(196,0,0,.4);
+  }
+  .youtube-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 35px rgba(255,30,30,.7);
+  }
+  .quote-box{
+    background:var(--card);
+    border-left:3px solid var(--red);
+    padding:25px;
+    font-style:italic;
+    color:#c9c2b2;
+    border-radius:0 8px 8px 0;
+  }
+  .quote-box .author{
+    display:block;margin-top:12px;
+    color:var(--muted);
+    font-style:normal;
+    font-size:.85em;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+  }
+
+  /* СТАТИСТИКА */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:18px;
+  }
+  .stat-card{
+    background:linear-gradient(160deg,#141414,#0a0a0a);
+    border:1px solid var(--line);
+    padding:26px 18px;
+    text-align:center;
+    border-radius:8px;
+    transition:all .35s;
+    position:relative;
+    overflow:hidden;
+  }
+  .stat-card::before{
+    content:"";
+    position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--red2),transparent);
+    opacity:0;transition:opacity .35s;
+  }
+  .stat-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--red);
+    box-shadow:0 15px 40px rgba(196,0,0,.25);
+  }
+  .stat-card:hover::before{opacity:1;}
+  .stat-card .num{
+    font-size:2em;
+    color:var(--gold);
+    font-weight:bold;
+    text-shadow:0 0 18px rgba(212,175,55,.4);
+  }
+  .stat-card .label{
+    color:var(--muted);
+    font-size:.82em;
+    letter-spacing:.05em;
+    margin-top:6px;
+    text-transform:uppercase;
+  }
+
+  /* ИГРА */
+  #game{
+    background:radial-gradient(circle at 50% 0%, #1a0000, #0a0a0a 70%);
+    border:1px solid #2a0000;
+    border-radius:12px;
+    padding:38px;
+    min-height:440px;
+    position:relative;
+    box-shadow:inset 0 0 80px rgba(0,0,0,.9), 0 0 40px rgba(196,0,0,.1);
+  }
+  #game::before{
+    content:"";
+    position:absolute;inset:0;
+    border-radius:12px;
+    pointer-events:none;
+    border:1px solid rgba(196,0,0,.15);
+  }
+  #game-title{
+    color:var(--red2);
+    font-size:1.3em;
+    margin-bottom:22px;
+    text-align:center;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    text-shadow:0 0 20px rgba(255,30,30,.5);
+  }
+  #game-text{
+    font-size:1.15em;
+    margin-bottom:32px;
+    min-height:120px;
+    color:var(--txt);
+    text-align:left;
+  }
+  #game-choices{
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .choice-btn{
+    background:rgba(20,20,20,.8);
+    color:var(--gold);
+    border:1px solid #3a0000;
+    padding:16px 22px;
+    font-size:1.02em;
+    cursor:pointer;
+    text-align:left;
+    transition:all .25s;
+    font-family:inherit;
+    border-radius:6px;
+    position:relative;
+    overflow:hidden;
+  }
+  .choice-btn::after{
+    content:"→";
+    position:absolute;right:20px;top:50%;
+    transform:translateY(-50%) translateX(10px);
+    opacity:0;transition:all .25s;
+    color:var(--red2);
+  }
+  .choice-btn:hover{
+    background:linear-gradient(90deg,#3a0000,#1a0000);
+    color:#fff;
+    transform:translateX(6px);
+    border-color:var(--red2);
+    box-shadow:0 0 25px rgba(196,0,0,.4);
+  }
+  .choice-btn:hover::after{
+    opacity:1;transform:translateY(-50%) translateX(0);
+  }
+  .restart-btn{
+    background:linear-gradient(135deg,var(--red),#6b0000);
+    color:#fff;
+    border:none;
+    padding:14px 34px;
+    font-size:1em;
+    cursor:pointer;
+    border-radius:6px;
+    margin-top:24px;
+    font-family:inherit;
+    letter-spacing:.05em;
+    display:none;
+    transition:all .3s;
+  }
+  .restart-btn:hover{
+    background:linear-gradient(135deg,var(--red2),#8b0000);
+    box-shadow:0 0 30px rgba(255,30,30,.5);
+  }
+
+  /* ФУТЕР */
+  footer{
+    text-align:center;
+    padding:40px 20px;
+    color:#555;
+    border-top:1px solid var(--line);
+    font-size:.85em;
+    letter-spacing:.05em;
+  }
+  footer .crest{
+    color:var(--red);
+    font-size:1.3em;
+    margin-bottom:8px;
+    letter-spacing:.2em;
+  }
+
+  @media(max-width:700px){
+    .about-grid{grid-template-columns:1fr;gap:25px;}
+    #game{padding:24px;}
+    nav a{margin:0 10px;font-size:.8em;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="sigil"><span>757</span></div>
+  <h1>РАТЬ 757</h1>
+  <div class="sub">«Там, где правила не работают»</div>
+  <p class="motto">Тёмное фэнтези, киберспорт, хаос и безумие. Один капитан. Одна воля. Один код, который знают только свои.</p>
+</header>
+
+<nav>
+  <a href="#about">Капитан</a>
+  <a href="#stats">Достижения</a>
+  <a href="#game">История</a>
+</nav>
+
+<div class="container">
+
+  <section id="about">
+    <h2>⚔️ Капитан yazner</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Я — <strong>yazner</strong>, капитан команды <strong>D5</strong> и создатель вселенной <strong>757</strong>. Играю в Dota 2, CS2 и Minecraft. Мой стиль — агрессия, холодная голова и нестандартные решения.</p>
+        <p>За спиной — <strong>732 часа в Dota 2</strong> и <strong>1000+ часов в CS2</strong>. Я прошёл путь от 320 часов и страха перед AWP до Стража 4, 9-го тира на Рики и выигрышей у Титанов.</p>
+        <p>Если враг думает, что победил — он уже проиграл.</p>
+        <a href="https://youtube.com" class="youtube-btn">▶ YouTube канал</a>
+      </div>
+      <div class="quote-box">
+        «Один билет, один конец. Я не вернусь, я не боец. Ты не ищи меня в толпе — я растворился в пустоте».
+        <span class="author">— Рать 757</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats">
+    <h2>📊 Достижения</h2>
+    <div class="stats">
+      <div class="stat-card"><div class="num">9</div><div class="label">Тир на Рики</div></div>
+      <div class="stat-card"><div class="num">732</div><div class="label">Часов в Dota 2</div></div>
+      <div class="stat-card"><div class="num">1000+</div><div class="label">Часов в CS2</div></div>
+      <div class="stat-card"><div class="num">16/2/9</div><div class="label">Зевс против Вайпера</div></div>
+      <div class="stat-card"><div class="num">44/3/4</div><div class="label">Shadow Fiend на ботах</div></div>
+      <div class="stat-card"><div class="num">1290</div><div class="label">MMR / Страж 4</div></div>
+      <div class="stat-card"><div class="num">757</div><div class="label">Твоя вселенная</div></div>
+      <div class="stat-card"><div class="num">16:12</div><div class="label">Легендарный клатч</div></div>
+    </div>
+  </section>
+
+  <section id="game">
+    <h2>💀 Леонид Кисигач: Возрождение</h2>
+    <div id="game">
+      <div id="game-title">Глава 1: Пробуждение</div>
+      <div id="game-text"></div>
+      <div id="game-choices"></div>
+      <button class="restart-btn" id="restart-btn">Начать заново</button>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="crest">✦ 757 ✦</div>
+  <p>© 2026 yazner | Рать 757 | Все права защищены</p>
+</footer>
+
+</div>
+
+<script>
+const scenes = {
+  start: {
+    title: "Глава 1: Пробуждение",
+    text: "Ты открываешь глаза. Трон. Ты снова на нём. Вокруг тьма, факелы горят красным. Ты помнишь, как тебя убили сектанты. Но ты вернулся. Что делаешь?",
+    choices: [
+      { text: "Проверить, цел ли автомат", next: "check_gun" },
+      { text: "Встать и оглядеться", next: "look_around" },
+      { text: "Позвать своих солдат", next: "call_soldiers" }
+    ]
+  },
+  check_gun: {
+    title: "Глава 1: Оружие",
+    text: "Ты берёшь в руки автомат. Тяжёлый, холодный. Он заряжен. На прикладе выцарапано «757». Ты ухмыляешься. Сектанты думали, что убили тебя. Они ошибались.",
+    choices: [
+      { text: "Идти в деревню сектантов", next: "village" },
+      { text: "Сначала проверить трон", next: "throne" }
+    ]
+  },
+  look_around: {
+    title: "Глава 1: Тронный зал",
+    text: "Ты видишь колонны, факелы и свой трон из чёрного камня. Вокруг — тишина. Но ты чувствуешь: они близко. Сектанты ещё не знают, что ты жив.",
+    choices: [
+      { text: "Взять автомат и идти в деревню", next: "village" },
+      { text: "Сесть обратно и подумать", next: "think" }
+    ]
+  },
+  call_soldiers: {
+    title: "Глава 1: Армия",
+    text: "Ты зовёшь своих. Из тьмы выходят зомби-солдаты с автоматами. Их глаза горят красным. Они ждут приказа. Ты — их командир.",
+    choices: [
+      { text: "Вести армию на деревню", next: "village" },
+      { text: "Оставить армию и идти одному", next: "alone" }
+    ]
+  },
+  throne: {
+    title: "Глава 2: Трон",
+    text: "Ты смотришь на трон. Из чёрного камня, с золотыми вставками. На спинке вырезан символ 757. Это не просто трон — это источник твоей силы.",
+    choices: [
+      { text: "Коснуться трона", next: "touch_throne" },
+      { text: "Идти в деревню", next: "village" }
+    ]
+  },
+  touch_throne: {
+    title: "Глава 2: Сила",
+    text: "Ты касаешься трона. По телу проходит разряд. Ты чувствуешь: теперь ты можешь возрождаться быстрее. Смерть — не конец. Ты ухмыляешься.",
+    choices: [
+      { text: "Идти в деревню и убить всех", next: "village" }
+    ]
+  },
+  think: {
+    title: "Глава 2: План",
+    text: "Ты сидишь и думаешь. Сектантов много. Но у тебя есть автомат и бессмертие. Ты решаешь: сначала разведка, потом удар.",
+    choices: [
+      { text: "Идти на разведку", next: "scout" },
+      { text: "Атаковать сразу", next: "village" }
+    ]
+  },
+  scout: {
+    title: "Глава 2: Разведка",
+    text: "Ты подходишь к деревне. Сектанты ходят как обычно. Они не знают, что ты жив. Ты видишь: у них есть вышки, но нет нормального оружия. Они не готовы.",
+    choices: [
+      { text: "Атаковать ночью", next: "night_attack" },
+      { text: "Вернуться за армией", next: "call_soldiers" }
+    ]
+  },
+  night_attack: {
+    title: "Глава 3: Ночная атака",
+    text: "Ночь. Ты заходишь в деревню как призрак. Автомат в руках. Сектанты спят. Ты начинаешь свою кару.",
+    choices: [
+      { text: "Убить лидера секты", next: "kill_leader" },
+      { text: "Убить всех", next: "kill_all" }
+    ]
+  },
+  kill_leader: {
+    title: "Глава 3: Лидер",
+    text: "Ты находишь лидера секты. Он молится своему богу. Ты поднимаешь автомат. Один выстрел. Лидер падает. Сектанты в панике. Ты уходишь в тень.",
+    choices: [
+      { text: "Сжечь деревню", next: "burn_village" },
+      { text: "Оставить их жить в страхе", next: "leave_alive" }
+    ]
+  },
+  kill_all: {
+    title: "Глава 3: Кара",
+    text: "Ты убиваешь всех. Один за одним. Автомат греется, но ты не останавливаешься. Утром от деревни остаются только пепел и страх.",
+    choices: [
+      { text: "Сесть на трон и править", next: "rule" }
+    ]
+  },
+  burn_village: {
+    title: "Финал: Пепел",
+    text: "Ты сжигаешь деревню. Огонь виден за километры. Ты стоишь и смотришь. Сектанты думали, что убили тебя. Теперь они знают: Леонид Кисигач вернулся. И он не прощает.",
+    choices: [
+      { text: "Вернуться на трон", next: "rule" }
+    ]
+  },
+  leave_alive: {
+    title: "Финал: Страх",
+    text: "Ты оставляешь их жить. Они никогда не забудут эту ночь. Ты возвращаешься на трон. Теперь ты — их кошмар. Они никогда не посмеют снова поднять на тебя руку.",
+    choices: [
+      { text: "Вернуться на трон", next: "rule" }
+    ]
+  },
+  alone: {
+    title: "Глава 3: Один",
+    text: "Ты идёшь один. Без армии. Без страха. Сектанты не готовы к такому. Ты заходишь в деревню и начинаешь свою кару. Один автомат. Один воин. Один ад.",
+    choices: [
+      { text: "Убить лидера", next: "kill_leader" },
+      { text: "Убить всех", next: "kill_all" }
+    ]
+  },
+  village: {
+    title: "Глава 3: Деревня",
+    text: "Ты у ворот деревни. Сектанты пока не видят тебя. В руках автомат. В глазах — ярость. Ты делаешь шаг вперёд.",
+    choices: [
+      { text: "Войти с парадного входа", next: "night_attack" },
+      { text: "Зайти сзади", next: "night_attack" },
+      { text: "Позвать лидера на бой", next: "duel" }
+    ]
+  },
+  duel: {
+    title: "Глава 4: Дуэль",
+    text: "Ты вызываешь лидера на бой. Он выходит с мечом. Ты — с автоматом. Он смеётся. Через секунду он лежит. Ты даже не вспотел.",
+    choices: [
+      { text: "Убить всех остальных", next: "kill_all" }
+    ]
+  },
+  rule: {
+    title: "Финал: Король",
+    text: "Ты садишься на трон. Сектанты уничтожены. Ты — новый король. Леонид Кисигач возродился. И теперь он правит. Трон из чёрного камня, корона из пепла. Ты — Рать 757.",
+    choices: []
+  }
+};
+
+let currentScene = "start";
+
+function renderScene(id) {
+  const scene = scenes[id];
+  if (!scene) return;
+  document.getElementById("game-title").textContent = scene.title;
+  document.getElementById("game-text").textContent = scene.text;
+  const choicesDiv = document.getElementById("game-choices");
+  choicesDiv.innerHTML = "";
+  if (scene.choices.length === 0) {
+    document.getElementById("restart-btn").style.display = "inline-block";
+  } else {
+    document.getElementById("restart-btn").style.display = "none";
+    scene.choices.forEach(choice => {
+      const btn = document.createElement("button");
+      btn.className = "choice-btn";
+      btn.textContent = choice.text;
+      btn.onclick = () => { currentScene = choice.next; renderScene(currentScene); };
+      choicesDiv.appendChild(btn);
+    });
+  }
+}
+
+document.getElementById("restart-btn").onclick = () => {
+  currentScene = "start";
+  renderScene("start");
+};
+
+renderScene("start");
+</script>
+</body>
+</html>
